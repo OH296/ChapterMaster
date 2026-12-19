@@ -19,6 +19,7 @@ global.ship_weapon_defaults = {
     explosion_sprite: spr_explosion,
     bombard_value: 0,
     size: 2,
+    sprite: spr_macro_cannon
 };
 
 /// @desc Short-lived animated explosion owned by obj_fleet.

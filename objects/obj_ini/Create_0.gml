@@ -215,7 +215,7 @@ serialize = function() {
         "ship_contents",
         "ship_turrets",
         "ship_lost",
-        "default_role_data"
+        "default_role_data",
     ];
 
     copy_serializable_fields(id, save_data, excluded_from_save);
@@ -278,7 +278,7 @@ deserialize = function(save_data) {
         "ship_contents",
         "ship_turrets",
         "ship_lost",
-        "default_role_data"
+        "default_role_data",
     ]; // skip automatic setting of certain vars, handle explicitly later
 
     // Automatic var setting

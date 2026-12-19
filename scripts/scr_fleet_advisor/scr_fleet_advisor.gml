@@ -16,6 +16,8 @@ function WeaponManager(_wrapper, _slot_type, _slot_index) constructor {
         return weapon == false ? "Empty" : weapon.name;
     };
 
+    slot_box = new Box();
+
     /// @param {Array<Real>} _corner
     static draw = function(_corner) {
         weapon = slot.weapon;
@@ -42,6 +44,8 @@ function WeaponManager(_wrapper, _slot_type, _slot_index) constructor {
             }
         } else {
             draw_set_colour(c_blue);
+        }
+        if (sprite_exists(weapon.sprite)){
         }
         draw_rectangle_array(_draw_coords, true);
         draw_set_colour(c_white);
