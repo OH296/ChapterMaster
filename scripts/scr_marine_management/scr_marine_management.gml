@@ -179,8 +179,7 @@ function unload_selection() {
     // selecting location is the ship right now; get it's orbit location
     _select_instance.loading_name = selecting_location;
     _select_instance.depth = self.depth - 50;
-    // sel_uid=obj_ini.ship_uid[selecting_ship];
-    scr_company_load(obj_ini.ship_location[selecting_ship]);
+    scr_company_load(fetch_ship(selecting_ship).location);
 }
 
 /// @self Asset.GMObject.obj_controller

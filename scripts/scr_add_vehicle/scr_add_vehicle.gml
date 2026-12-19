@@ -40,7 +40,7 @@ function scr_add_vehicle(vehicle_type, target_company, otherdata = {}, weapon1 =
                 }
 
                 if (obj_ini.fleet_type != ePLAYER_BASE.HOME_WORLD) {
-                    // Need a more elaborate ship_carrying += here for the different types of units
+                    // Need a more elaborate carrying += here for the different types of units
                     var first = -1;
                     var backup = -1;
                     for (var i = 0; i < array_length(obj_ini.ship_data); i++) {

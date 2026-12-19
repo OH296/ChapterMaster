@@ -138,7 +138,7 @@ function UnitQuickFindPanel() constructor {
             }
         } else if (unit_location[0] == eLOCATION_TYPES.SHIP) {
             if (unit.ship_location < ship_count && unit.ship_location > -1) {
-                obj_ini.ship_carrying[unit.ship_location] += unit.get_unit_size();
+                fetch_ship(unit.ship_location).carrying += unit.get_unit_size();
             }
         }
     };
@@ -169,19 +169,19 @@ function UnitQuickFindPanel() constructor {
                 garrison_log[$ unit_location].vehicles++;
             }
         } else if (obj_ini.veh_lid[co][u] > -1) {
-            obj_ini.ship_carrying[obj_ini.veh_lid[co][u]] += scr_unit_size("", obj_ini.veh_role[co][u], true);
+            fetch_ship(obj_ini.veh_lid[co][u]).carrying += scr_unit_size("", obj_ini.veh_role[co][u], true);
         }
     };
 
     static update_garrison_log = function() {
         try {
-            for (var i = 0; i < array_length(obj_ini.ship_carrying); i++) {
-                obj_ini.ship_carrying[i] = 0;
+            for (var i = 0; i < array_length(obj_ini.ship_data); i++) {
+                fetch_ship(i).carrying = 0;
             }
             delete garrison_log;
             garrison_log = {};
             obj_controller.specialist_point_handler.calculate_research_points(false);
-            ship_count = array_length(obj_ini.ship_carrying);
+            ship_count = array_length(obj_ini.ship_data);
             for (var co = 0; co <= obj_ini.companies; co++) {
                 for (var u = 0; u < company_length(co); u++) {
                     /// @type {Struct.TTRPG_stats}
