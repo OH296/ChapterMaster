@@ -193,13 +193,15 @@ function Box(_data) constructor {
 
         if (w == 0 && x2 > 0) {
             w = x2 - x1;
-        }
-        if (h == 0 && y2 > 0) {
-            h = y2 - y1;
+        } else {  
+            x2 = x1 + w;
         }
 
-        y2 = y1 + h;
-        x2 = x1 + w;
+        if (h == 0 && y2 > 0) {
+            h = y2 - y1;
+        } else {
+            y2 = y1 + h;
+        }
     };
 
     update(_data);

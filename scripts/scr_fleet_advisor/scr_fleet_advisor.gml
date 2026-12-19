@@ -16,20 +16,25 @@ function WeaponManager(_wrapper, _slot_type, _slot_index) constructor {
         return weapon == false ? "Empty" : weapon.name;
     };
 
+    static weapon_scale = 6;
     slot_box = new Box();
 
     /// @param {Array<Real>} _corner
     static draw = function(_corner) {
         weapon = slot.weapon;
         var _coords = slot.ship_position;
-        var _box_size = slot.slot_size * 3;
-        var _draw_coords = [
-            _corner[0] + _coords[0] - _box_size,
-            _corner[1] + _coords[1] - _box_size,
-            _corner[0] + _coords[0] + _box_size,
-            _corner[1] + _coords[1] + _box_size,
-        ];
-        if (scr_hit(_draw_coords)) {
+        var _box_size = slot.slot_size * weapon_scale;
+        slot_box.update({
+            x1 :_corner[0] + _coords[0] - _box_size/2,
+            y1 : _corner[1] + _coords[1] - _box_size/2,
+            w : _box_size,
+            h : _box_size
+        });
+        if (sprite_exists(weapon.sprite)){
+            var _scale = sprite_get_height(weapon.sprite) / _box_size;
+            draw_sprite_ext(weapon.sprite, 0, slot_box.x1, slot_box.y1, xscale, yscale, rot, col, alpha)(weapon.sprite, 0, slot_box.x1, slot_box.y1, w, h)
+        }
+        if (slot_box.hit()) {
             draw_set_colour(c_green);
             var _re_equip = is_docked ? "\nClick to equip new weapon" : "\nDock ship to re-equip";
             tooltip_draw($"Emplacement direction: {slot.facing}\nEmplacement size: {slot.slot_size}{_re_equip}");
@@ -44,8 +49,6 @@ function WeaponManager(_wrapper, _slot_type, _slot_index) constructor {
             }
         } else {
             draw_set_colour(c_blue);
-        }
-        if (sprite_exists(weapon.sprite)){
         }
         draw_rectangle_array(_draw_coords, true);
         draw_set_colour(c_white);
