@@ -16,24 +16,20 @@ function WeaponManager(_wrapper, _slot_type, _slot_index) constructor {
         return weapon == false ? "Empty" : weapon.name;
     };
 
-    static weapon_scale = 6;
     slot_box = new Box();
 
     /// @param {Array<Real>} _corner
     static draw = function(_corner) {
         weapon = slot.weapon;
         var _coords = slot.ship_position;
-        var _box_size = slot.slot_size * weapon_scale;
+        var _box_size = slot.slot_size * SHIP_SLOT_PIXEL_SIZE;
         slot_box.update({
             x1 :_corner[0] + _coords[0] - _box_size/2,
             y1 : _corner[1] + _coords[1] - _box_size/2,
             w : _box_size,
             h : _box_size
         });
-        if (sprite_exists(weapon.sprite)){
-            var _scale = sprite_get_height(weapon.sprite) / _box_size;
-            draw_sprite_ext(weapon.sprite, 0, slot_box.x1, slot_box.y1, xscale, yscale, rot, col, alpha)(weapon.sprite, 0, slot_box.x1, slot_box.y1, w, h)
-        }
+        var _draw_coords = [slot_box.x1, slot_box.y1, slot_box.x2, slot_box.y2];
         if (slot_box.hit()) {
             draw_set_colour(c_green);
             var _re_equip = is_docked ? "\nClick to equip new weapon" : "\nDock ship to re-equip";
@@ -171,7 +167,7 @@ function ShipManageWrapper(_handler, _ship_id) constructor {
         var _sprite = ship.sprite_index;
         var _x_offset = sprite_get_xoffset(_sprite);
         var _y_offset = sprite_get_yoffset(_sprite);
-        draw_sprite(_sprite, 0, _x + 280, _y + 210);
+        ship.draw(_x + 280, _y + 210);
         var _draw_corner = [_x + 280 - _x_offset, _y + 210 - _y_offset];
 
         if (ship.possible_dock != false) {

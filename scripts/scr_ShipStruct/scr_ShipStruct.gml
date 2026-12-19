@@ -82,6 +82,8 @@ function ship_default_sprite(ship_class) {
     return spr_ship_glad;
 }
 
+#macro SHIP_SLOT_PIXEL_SIZE 6
+
 /// @desc Class-based player ship. This replaces the old parallel ship arrays on obj_ini.
 function ShipStruct(_class = "") constructor {
     class = _class;
@@ -372,6 +374,51 @@ function ShipStruct(_class = "") constructor {
             array_push(_slots, right_broad_positions[i]);
         }
         return _slots;
+    };
+
+    /// @desc Draws the ship body with its weapons beneath it, so the hull overlaps the turrets.
+    /// @param {Real} _x Sprite origin x
+    /// @param {Real} _y Sprite origin y
+    static draw = function(_x, _y) {
+        var _corner_x = _x - sprite_get_xoffset(sprite_index);
+        var _corner_y = _y - sprite_get_yoffset(sprite_index);
+        shader_set(Ship_shader);
+        shader_set_uniform_f_array(shader_get_uniform(Ship_shader, "main_colour"), obj_controller.body_colour_replace);
+        draw_slot_weapons(left_broad_positions, "left_broad_positions", _corner_x, _corner_y);
+        draw_slot_weapons(forward_positions, "forward_positions", _corner_x, _corner_y);
+        draw_slot_weapons(right_broad_positions, "right_broad_positions", _corner_x, _corner_y);
+        draw_sprite(sprite_index, 0, _x, _y);
+        shader_reset();
+    };
+
+    /// @desc Fits each mounted weapon to its own size and snaps it to the edge of its slot.
+    /// @param {Array<Struct>} _slots
+    /// @param {String} _slot_type
+    /// @param {Real} _corner_x Top-left x of the ship sprite
+    /// @param {Real} _corner_y Top-left y of the ship sprite
+    static draw_slot_weapons = function(_slots, _slot_type, _corner_x, _corner_y) {
+        for (var i = 0; i < array_length(_slots); i++) {
+            var _slot = _slots[i];
+            if (!is_struct(_slot.weapon)) {
+                continue;
+            }
+            var _sprite = _slot.weapon.sprite;
+            var _scale = (_slot.weapon.size * SHIP_SLOT_PIXEL_SIZE) / sprite_get_height(_sprite);
+            var _width = sprite_get_width(_sprite) * _scale;
+            var _height = sprite_get_height(_sprite) * _scale;
+            var _slot_half = _slot.slot_size * SHIP_SLOT_PIXEL_SIZE / 2;
+            var _centre_x = _corner_x + _slot.ship_position[0];
+            var _centre_y = _corner_y + _slot.ship_position[1];
+            var _left = _centre_x - _width / 2;
+            var _top = _centre_y + _slot_half - _height;
+            if (_slot_type == "right_broad_positions") {
+                _top = _centre_y - _slot_half;
+            } else if (_slot_type == "forward_positions") {
+                _left = _centre_x - _slot_half;
+                _top = _centre_y - _height / 2;
+            }
+            draw_sprite_ext(_sprite, 0, _left + sprite_get_xoffset(_sprite) * _scale, _top + sprite_get_yoffset(_sprite) * _scale, _scale, _scale, 0, c_white, 1);
+        }
     };
 
     /// @desc Removes methods and instance references so a ship can be JSON-serialised.
